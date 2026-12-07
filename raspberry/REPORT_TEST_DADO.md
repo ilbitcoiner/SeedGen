@@ -25,4 +25,19 @@ Il manutentore ha confermato il funzionamento dell’ultima immagine con la grig
 - SHA-256 dello ZIP ricevuto: `eb24913bf0d4cf9b076905b11bf87081de39a9c3f7491efda0f3c938c1394852`.
 - Firma OpenPGP di `SHA256SUMS` verificata il 28 novembre 2026 con l’impronta `3F4E3C778F5D63EC1B0985F85823FC25A5186930`, già documentata per la release Pi v9.4.
 
-`gpg --verify SHA256SUMS.asc SHA256SUMS` ha confermato la firma. `shasum -a 256 -c SHA256SUMS` ha confermato che l’immagine corrisponde al manifest firmato. La verifica del pacchetto si affianca alla prova funzionale riferita dal manutentore. Il pacchetto è stato consegnato per la verifica e non ha un link pubblico di download.
+`gpg --verify SHA256SUMS.asc SHA256SUMS` ha confermato la firma. `shasum -a 256 -c SHA256SUMS` ha confermato che l’immagine corrisponde al manifest firmato. La verifica del pacchetto si affianca alla prova funzionale riferita dal manutentore. Il pacchetto è stato consegnato per la verifica prima della pubblicazione della release.
+
+## Distribuzione pubblica Pi v9.5 (aggiornamento 7 dicembre 2026)
+
+Il tag `pi-v9.5` punta al commit `ea5d6e4616444ba35ec525a5a60b52fad2be2952`. L'immagine distribuita come `seedgen-pi-v9.5.img` ha lo stesso SHA-256 dell'immagine della prova hardware. Il nuovo manifest firmato è stato verificato con la stessa chiave OpenPGP Bitvero (impronta sopra riportata).
+
+- [Immagine Raspberry Pi](https://github.com/ilbitcoiner/SeedGen/releases/download/pi-v9.5/seedgen-pi-v9.5.img)
+- [Manifest](https://github.com/ilbitcoiner/SeedGen/releases/download/pi-v9.5/SHA256SUMS-v9.5)
+- [Firma](https://github.com/ilbitcoiner/SeedGen/releases/download/pi-v9.5/SHA256SUMS-v9.5.asc)
+- [Chiave pubblica](https://github.com/ilbitcoiner/SeedGen/releases/download/pi-v9.5/SEEDGEN-Pi-release-key.asc)
+
+```bash
+gpg --import SEEDGEN-Pi-release-key.asc
+gpg --verify SHA256SUMS-v9.5.asc SHA256SUMS-v9.5
+shasum -a 256 -c SHA256SUMS-v9.5
+```
